@@ -153,53 +153,53 @@ h1, h2 { font-family: var(--head); font-weight: 400; }
 .people-view .empty { color: var(--muted); }
 
 #detail {
-  box-sizing: border-box; width: 100%; height: 100%; max-width: none; max-height: none; max-height: 100dvh;
-  inset: 0; margin: 0; padding: 0; border: 0; overflow: hidden; background: var(--bg); color: var(--ink);
+  position: fixed; inset: calc(var(--header-height, 60px) + 18px) clamp(12px, 3vw, 36px) auto auto;
+  z-index: 18; width: min(510px, calc(100vw - 32px)); max-width: none;
+  max-height: min(640px, calc(100dvh - var(--header-height, 60px) - 36px));
+  margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 9px;
+  overflow: hidden; background: var(--surface); color: var(--ink);
+  box-shadow: 0 16px 54px #0007;
 }
-#detail::backdrop { background: #100e0bea; }
-#detail[open] { animation: reveal .2s ease-out; }
-@keyframes reveal { from { opacity: .35; } to { opacity: 1; } }
-body:has(#detail[open]) { overflow: hidden; }
-.detail-body {
-  position: relative; display: grid; grid-template-columns: minmax(0, 1.03fr) minmax(0, 1fr);
-  height: 100%; overflow: auto; overscroll-behavior: contain;
-}
+#detail[data-side="left"] { right: auto; left: clamp(12px, 3vw, 36px); }
+#detail[open] { display: flex; flex-direction: column; animation: reveal .15s ease-out; }
+@keyframes reveal { from { opacity: .4; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 .detail-controls {
-  position: absolute; z-index: 2; top: 16px; right: var(--gutter); display: flex; align-items: center; gap: 8px;
+  display: flex; flex: none; align-items: center; gap: 8px; padding: 7px 9px;
+  background: var(--surface); border-bottom: 1px solid var(--line);
 }
 .detail-controls button {
-  min-height: 44px; padding: 0 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 24px;
+  min-height: 34px; padding: 0 9px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px;
 }
-.detail-controls #detail-close { width: 44px; font: 28px/1 var(--body); padding: 0; }
+.detail-controls #detail-close { margin-left: auto; width: 38px; font: 24px/1 var(--body); padding: 0; }
 .detail-controls button:hover { color: var(--gold); border-color: var(--gold); }
+.detail-body {
+  display: grid; grid-template-columns: minmax(0, .39fr) minmax(0, 1fr); align-items: start;
+  gap: 14px; padding: 14px; min-height: 0; overflow: auto; overscroll-behavior: contain;
+}
 .detail-media {
-  position: sticky; top: 0; height: 100dvh; min-height: 0; margin: 0; padding: min(5vh, 36px) 20px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  background: radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--accent, var(--gold)) 28%, var(--bg)), var(--bg) 78%);
+  position: sticky; top: 0; min-width: 0; padding: 0;
+  display: flex; flex-direction: column; align-items: center;
 }
-.detail-media img { display: block; width: auto; height: 100%; max-width: 100%; min-height: 0; object-fit: contain; border: 0; }
-.detail-media .poster { background-size: contain; background-position: center; background-repeat: no-repeat; }
-.detail-media figcaption { color: var(--muted); font-size: 11px; margin-top: 8px; text-align: center; }
+.detail-media img { display: block; width: 100%; max-height: 44dvh; object-fit: contain; border: 0; }
+.detail-media .poster { aspect-ratio: 2 / 3; background-size: contain; background-position: center; background-repeat: no-repeat; }
+.detail-media figcaption { color: var(--muted); font-size: 10px; margin-top: 6px; text-align: center; overflow-wrap: anywhere; }
 .detail-media figcaption a { text-underline-offset: 2px; }
-.detail-media .initials { width: min(68%, 460px); aspect-ratio: 4 / 5; font-size: clamp(35px, 8vw, 120px); }
-.detail-copy {
-  align-self: center; padding: 78px var(--gutter) 52px clamp(22px, 4vw, 76px);
-  width: 100%; max-width: 810px; min-width: 0;
-}
-.detail-copy h2 { font-size: clamp(38px, 5vw, 86px); line-height: .99; letter-spacing: -.035em; overflow-wrap: anywhere; }
-.detail-year { display: block; color: var(--gold); font: 22px/1.1 var(--head); margin-bottom: 10px; }
-.original { color: var(--muted); margin-top: 10px; font: italic 19px/1.3 var(--head); }
-.synopsis { font: clamp(18px, 1.65vw, 24px)/1.44 var(--head); margin: 24px 0 26px; max-width: 36em; }
-.facts { border-top: 1px solid var(--line); margin-top: 21px; }
+.detail-media .initials { width: 100%; aspect-ratio: 4 / 5; font-size: 32px; }
+.detail-copy { width: 100%; min-width: 0; }
+.detail-copy h2 { font-size: clamp(24px, 3.2vw, 44px); line-height: 1.02; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.detail-year { display: block; color: var(--gold); font: 18px/1.1 var(--head); margin-bottom: 4px; }
+.original { color: var(--muted); margin-top: 5px; font: italic 15px/1.3 var(--head); }
+.synopsis { font: 17px/1.35 var(--head); margin: 12px 0 16px; max-width: 36em; }
+.facts { border-top: 1px solid var(--line); margin-top: 12px; font-size: 13px; }
 .facts > div {
-  padding: 11px 0; border-bottom: 1px solid var(--line); display: grid;
-  grid-template-columns: minmax(100px, 29%) minmax(0, 1fr); gap: 8px 13px;
+  padding: 8px 0; border-bottom: 1px solid var(--line); display: grid;
+  grid-template-columns: minmax(76px, 29%) minmax(0, 1fr); gap: 6px 9px;
 }
 .facts dt, .detail-copy .muted { color: var(--muted); }
 .facts ul { display: grid; gap: 5px; list-style: none; padding: 0; margin: 0; }
 .text-link { background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; text-align: left; }
 .text-link:hover { color: var(--gold); }
-.cast-role { color: var(--muted); margin-left: .5em; font-size: 13px; }
+.cast-role { color: var(--muted); margin-left: .5em; font-size: 12px; }
 .filmography { margin-top: 20px; }
 .film-row {
   display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 11px;
@@ -229,13 +229,13 @@ body:has(#detail[open]) { overflow: hidden; }
   .gallery { grid-template-columns: repeat(auto-fill, minmax(min(96px, 100%), 1fr)); gap: 20px 10px; }
   .gallery-card strong { font-size: 13px; }
   .timeline, .map { height: max(390px, calc(100dvh - 295px)); }
-  .detail-body { grid-template-columns: minmax(0, 1fr); display: block; }
-  .detail-media { position: relative; height: 66dvh; padding: 19px 16px 0; }
-  .detail-media .initials { height: 75%; width: auto; max-width: 100%; }
-  .detail-controls { top: 12px; right: 12px; }
-  .detail-copy { padding: 22px var(--gutter) 38px; }
-  .detail-copy h2 { font-size: clamp(38px, 11vw, 66px); }
-  .synopsis { margin: 17px 0 20px; }
+  #detail, #detail[data-side="left"] {
+    inset: auto 8px 8px; width: auto; max-height: min(42dvh, calc(100dvh - var(--header-height, 86px) - 18px));
+  }
+  .detail-body { gap: 10px; padding: 10px; grid-template-columns: minmax(55px, .34fr) minmax(0, 1fr); }
+  .detail-copy h2 { font-size: clamp(22px, 7vw, 37px); }
+  .detail-controls { padding: 5px 7px; }
+  .synopsis { font-size: 16px; margin: 8px 0 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   #detail[open] { animation: none; }
@@ -284,30 +284,17 @@ body:has(#detail[open]) { overflow: hidden; }
 .map-marker { z-index: 1; }
 .map-label { background: color-mix(in srgb, var(--bg) 88%, transparent); }
 .map-route.selected { stroke: var(--gold); stroke-width: 2.4; opacity: .95; }
-.map-route.dim { opacity: .08; }
 .map-route-stop { fill: var(--gold); stroke: var(--bg); stroke-width: 2; }
 .map-label.action { pointer-events: auto; cursor: pointer; }
 .map-label.action:hover { color: var(--gold); }
 .map-label.selected {
   color: var(--ink); background: var(--bg); border: 1px solid var(--gold); z-index: 2; font-weight: 650;
 }
-.map-choices .map-option { display: grid; grid-template-columns: minmax(0, 1fr) 32px; align-items: center; gap: 6px; }
-.map-option .route-pick {
-  width: 32px; height: 32px; padding: 0; border: 1px solid var(--line);
-  background: var(--surface); color: var(--gold); border-radius: 50%; font-size: 17px;
-}
-.map-option .route-pick:hover { border-color: var(--gold); }
 .map-route-card {
   position: absolute; left: var(--gutter); bottom: clamp(9px, 3vh, 26px); z-index: 4;
   width: min(570px, calc(100% - var(--gutter) * 2)); background: var(--bg); border: 1px solid var(--line);
   border-left: 2px solid var(--gold); border-radius: 4px; padding: 8px 12px; cursor: auto;
 }
-.map-route-card .film-row { border-top: 0; padding: 0 28px 0 0; }
-.map-route-card .clear-route {
-  position: absolute; right: 7px; top: 7px; background: none; border: 0; padding: 0;
-  width: 28px; height: 28px; line-height: 1; font-size: 21px; color: var(--muted);
-}
-
 .network-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(265px, .39fr); gap: 28px; align-items: start; }
 #network {
   position: relative; width: 100%; aspect-ratio: 1; max-width: min(100%, 920px);
@@ -342,7 +329,7 @@ body:has(#detail[open]) { overflow: hidden; }
 .network-grid .person-button img, .network-grid .person-button .initials { width: 47px; height: 57px; }
 .network-grid .person-name { font-size: 20px; }
 .connection-people { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 5px 15px; }
-.detail-body.connection { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; }
+.detail-body.connection { grid-template-columns: minmax(0, 1fr); }
 .detail-body.connection .detail-copy { margin: auto; }
 .connection-films { display: grid; gap: 8px; margin-top: 20px; }
 @media (min-width: 891px) {
@@ -366,11 +353,64 @@ body:has(#detail[open]) { overflow: hidden; }
   .people-view .view-header h1 { font-size: clamp(31px, 8vw, 47px); }
   .network-grid { gap: 14px; }
   .network-film { width: 6.5%; }
-  .detail-body.connection { align-content: start; }
 }
-.map-marker.quiet { opacity: .43; }
-.map-marker.near-route { opacity: .19; background: transparent; }
-.map-marker:hover, .map-marker:focus-visible { opacity: 1; }
+
+.timeline-marker[aria-pressed="true"]::before { width: 12px; height: 12px; box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--accent); }
+.timeline-film.current .poster { outline: 1px solid var(--gold); outline-offset: 2px; }
+
+#mesto { --map-shelf-height: 88px; }
+.map-shelf {
+  display: grid; grid-template-columns: 30px minmax(0, 1fr) 30px; gap: 7px; height: var(--map-shelf-height);
+  padding: 5px var(--gutter); background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.shelf-arrow {
+  align-self: stretch; background: transparent; padding: 0; border: 0; color: var(--muted); font-size: 26px;
+}
+.shelf-arrow:hover:not(:disabled) { color: var(--gold); }
+#map-shelf {
+  display: flex; align-items: center; gap: 9px; padding: 2px 3px 4px; overflow-x: auto; overscroll-behavior-x: contain;
+  scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+}
+#map-shelf:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.shelf-film {
+  width: 43px; flex: 0 0 43px; aspect-ratio: 2 / 3; padding: 0; border: 0;
+  background: var(--raised); position: relative; border-radius: 2px;
+}
+.shelf-film .poster { width: 100%; height: 100%; border-radius: inherit; }
+.shelf-film:hover, .shelf-film[aria-pressed="true"] { outline: 1px solid var(--gold); outline-offset: 2px; }
+#mesto .map { height: max(240px, calc(100dvh - var(--header-height, 105px) - var(--map-shelf-height))); }
+#map-route-labels {
+  position: absolute; z-index: 2; inset: 0; pointer-events: none; overflow: hidden;
+}
+.map.has-highlight .map-marker { opacity: .23; }
+.map.has-highlight .map-marker:hover, .map.has-highlight .map-marker:focus-visible { opacity: 1; }
+.map.has-highlight .map-label.action { opacity: .28; }
+.map.has-highlight .map-label.action:hover { opacity: 1; }
+.map-route-card {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 8px;
+  align-items: center; padding: 7px 10px; width: min(490px, calc(100% - var(--gutter) * 2));
+}
+.map-route-summary { min-width: 0; }
+.map-route-summary strong { display: block; line-height: 1.2; }
+.map-route-summary small { display: block; color: var(--muted); line-height: 1.27; margin-top: 3px; }
+.map-route-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; }
+.map-route-actions button {
+  border: 1px solid var(--line); background: var(--surface); padding: 3px 7px; min-height: 28px;
+  border-radius: 4px; font-size: 12px; white-space: nowrap;
+}
+.map-route-actions button:hover { color: var(--gold); border-color: var(--gold); }
+.map-route-card.preview { pointer-events: none; }
+.map-choices .film-row { margin-top: 3px; }
+
+@media (max-width: 670px) {
+  #mesto { --map-shelf-height: 83px; }
+  .map-shelf { padding-inline: 5px; grid-template-columns: 18px minmax(0, 1fr) 18px; gap: 3px; }
+  #map-shelf { gap: 8px; }
+  .shelf-film { width: 40px; flex-basis: 40px; }
+  .map-route-card { grid-template-columns: minmax(0, 1fr); }
+  .map-route-actions { justify-content: flex-start; }
+}
+.map.has-highlight #map-drawing > .context-routes { opacity: .14; }
 </style>
 </head>
 <body>
@@ -426,9 +466,15 @@ body:has(#detail[open]) { overflow: hidden; }
       </div>
     </section>
     <section id="mesto" class="view plot-view" aria-label="Места действия" hidden>
+      <div class="map-shelf" aria-label="Фильмы на карте">
+        <button id="shelf-prev" type="button" class="shelf-arrow" aria-label="Предыдущие постеры">‹</button>
+        <div id="map-shelf" tabindex="0" aria-label="Постеры фильмов"></div>
+        <button id="shelf-next" type="button" class="shelf-arrow" aria-label="Следующие постеры">›</button>
+      </div>
       <div id="map" class="plot map" tabindex="0" aria-label="Интерактивная карта">
         <svg id="map-drawing" aria-hidden="true"></svg>
         <div id="map-markers"></div>
+        <div id="map-route-labels"></div>
         <div id="map-choices" class="map-choices" hidden></div>
         <div id="map-route-card" class="map-route-card" hidden></div>
       </div>
@@ -686,7 +732,7 @@ network.addEventListener('keydown', event => {
   const link = event.target.closest('[data-link]');
   if (link && (event.key === 'Enter' || event.key === ' ')) {
     event.preventDefault();
-    openDetail(link.dataset);
+    openDetail(link.dataset, link);
   }
 });
 
@@ -738,6 +784,7 @@ const detailBody = $('#detail-body');
 const detailBack = $('#detail-back');
 const detailClose = $('#detail-close');
 let detailStack = [];
+let detailTrigger;
 
 function linkedPerson(name) {
   const link = button('text-link', name);
@@ -842,22 +889,42 @@ function displayDetail(card) {
   else if (card.film) showFilm(card.film);
   else showPerson(card.person);
   detailBack.hidden = detailStack.length < 2;
-  if (!detail.open) detail.showModal();
+  if (!detail.open) detail.show();
   detailBody.scrollTop = 0;
   detailClose.focus({ preventScroll: true });
 }
 
-function openDetail(card) {
-  detailStack.push(card);
+function openDetail(card, trigger) {
+  const withinPanel = detail.open && detail.contains(trigger);
+  if (!withinPanel) {
+    if (detail.open && trigger === detailTrigger) {
+      closeDetail(true);
+      return;
+    }
+    detailTrigger = trigger;
+    detailStack = [];
+    const box = trigger?.getBoundingClientRect();
+    const onRight = box && box.left + box.width / 2 > window.innerWidth * .66;
+    detail.dataset.side = onRight ? 'left' : 'right';
+  }
+  detailStack.push({ ...card });
   displayDetail(card);
+}
+
+function closeDetail(restoreFocus = false) {
+  if (!detail.open) return;
+  const trigger = detailTrigger;
+  detail.close();
+  detailStack = [];
+  detailTrigger = undefined;
+  if (restoreFocus && trigger?.isConnected) trigger.focus({ preventScroll: true });
 }
 
 detailBack.addEventListener('click', () => {
   detailStack.pop();
   displayDetail(detailStack.at(-1));
 });
-detailClose.addEventListener('click', () => detail.close());
-detail.addEventListener('close', () => { detailStack = []; });
+detailClose.addEventListener('click', () => closeDetail(true));
 
 function updateZoomControls(container, atMin, atMax, atHome = atMin) {
   container.querySelector('[data-zoom="out"]').disabled = atMin;
@@ -988,17 +1055,24 @@ function fillOverview() {
   $('#overview-marks').replaceChildren(...marks);
 }
 fillOverview();
+let timeSelection;
 const timelineFrames = new Map(films.map(film => {
   const tile = button('timeline-film');
   tile.dataset.film = film.k;
   tile.title = film.t + ' · ' + film.el;
   tile.append(poster(film), element('span', '', film.t));
-  const marker = button('timeline-marker');
-  marker.dataset.film = film.k;
-  marker.title = tile.title;
-  marker.setAttribute('aria-label', tile.title);
-  marker.style.setProperty('--accent', film.c);
-  return [film.k, { tile, marker }];
+  const markers = film.era.map(([start, end], index) => {
+    const marker = button('timeline-marker');
+    const period = start === end ? yearText(start) + (start < 0 ? ' до н. э.' : '') : spanText(start, end);
+    const label = film.t + ' · приблизить ' + period;
+    marker.dataset.timeFilm = film.k;
+    marker.dataset.eraIndex = index;
+    marker.title = label;
+    marker.setAttribute('aria-label', label);
+    marker.style.setProperty('--accent', film.c);
+    return marker;
+  });
+  return [film.k, { tile, markers }];
 }));
 
 function rulerWidth() { return timelineContent.clientWidth - 56; }
@@ -1027,50 +1101,69 @@ function renderTimeline() {
   const sizes = width < 470 ? { w: 51, pitch: 110 } : { w: 70, pitch: 144 };
   const items = [];
   for (const film of films) {
-    const visible = film.era.filter(([a, b]) => a <= end && b >= start);
-    if (!visible.length) continue;
-    const ranges = visible.map(([a, b]) => [x(Math.max(a, start)), x(Math.min(b, end))]);
-    const [a, b] = ranges[0];
-    items.push({ film, ranges, x: (a + b) / 2 });
+    const ranges = film.era.map(([a, b], index) => {
+      if (a > end || b < start) return null;
+      const left = x(Math.max(a, start)), right = x(Math.min(b, end));
+      return { index, left, right, center: (left + right) / 2 };
+    }).filter(Boolean);
+    if (!ranges.length) continue;
+    const anchor = (timeSelection?.key === film.k && ranges.find(range => range.index === timeSelection.index)) || ranges[0];
+    const left = clamp(anchor.center - sizes.w / 2, 8, width - sizes.w - 8);
+    items.push({ film, ranges, anchor, left });
   }
-  items.sort((a, b) => a.x - b.x || byTitle(a.film, b.film));
+  items.sort((a, b) => a.anchor.center - b.anchor.center || byTitle(a.film, b.film));
 
   const rows = [];
   const markerRows = [];
   const outlines = [];
-  const dots = [];
   const tiles = [];
-  for (const item of items) {
-    const { film, ranges } = item;
-    const left = clamp(item.x - sizes.w / 2, 8, width - sizes.w - 8);
-    let lane = rows.findIndex(right => right <= left - 11);
-    if (lane === -1) lane = rows.length;
-    rows[lane] = left + sizes.w;
-
-    let level = markerRows.findIndex(right => right <= item.x - 19);
+  const markerSlots = items.flatMap(item => item.ranges.map(range => ({ item, range })))
+    .sort((a, b) => a.range.center - b.range.center);
+  for (const { item, range } of markerSlots) {
+    let level = markerRows.findIndex(right => right <= range.center - 19);
     if (level === -1) level = markerRows.length;
-    markerRows[level] = item.x;
-    const markerY = axis + 13 + level * 17;
-    dots.push({ film, left, lane, markerY, x: item.x });
-
-    for (const [a, b] of ranges) {
-      outlines.push(svg('line', { x1: a, x2: Math.max(a + 3, b), y1: axis, y2: axis, stroke: film.c, class: 'timeline-span' }));
+    markerRows[level] = range.center;
+    range.markerY = axis + 13 + level * 17;
+    const state = timeSelection?.key === item.film.k && timeSelection.index === range.index;
+    const marker = timelineFrames.get(item.film.k).markers[range.index];
+    marker.setAttribute('aria-pressed', String(state));
+    Object.assign(marker.style, { left: range.center + 'px', top: range.markerY + 'px' });
+    tiles.push(marker);
+    outlines.push(svg('line', {
+      x1: range.left, x2: Math.max(range.left + 3, range.right),
+      y1: axis, y2: axis, stroke: item.film.c, class: 'timeline-span',
+    }));
+    if (range !== item.anchor) {
+      outlines.push(svg('line', {
+        x1: range.center, x2: range.center, y1: axis, y2: range.markerY,
+        stroke: item.film.c, class: 'timeline-stem',
+      }));
     }
   }
+
   const firstTile = axis + 42 + Math.max(0, markerRows.length - 1) * 17;
-  for (const { film, left, lane, markerY, x: anchor } of dots) {
+  const selected = items.find(item => item.film.k === timeSelection?.key);
+  const filmsByLane = selected ? [selected, ...items.filter(item => item !== selected)] : items;
+  for (const { film, left, anchor } of filmsByLane) {
+    const right = left + sizes.w;
+    let lane = rows.findIndex(row => row.every(pos => right + 11 <= pos.left || left >= pos.right + 11));
+    if (lane === -1) {
+      lane = rows.length;
+      rows.push([]);
+    }
+    rows[lane].push({ left, right });
     const top = firstTile + lane * sizes.pitch;
     const center = left + sizes.w / 2;
     outlines.push(svg('path', {
-      d: 'M' + anchor + ',' + axis + ' V' + (markerY + 4) + ' C' +
-        anchor + ',' + (top - 14) + ' ' + center + ',' + (top - 20) + ' ' + center + ',' + top,
+      d: 'M' + anchor.center + ',' + axis + ' V' + (anchor.markerY + 4) + ' C' +
+        anchor.center + ',' + (top - 14) + ' ' + center + ',' + (top - 20) + ' ' + center + ',' + top,
       stroke: film.c,
       class: 'timeline-stem',
     }));
-    const { tile, marker } = timelineFrames.get(film.k);
-    Object.assign(marker.style, { left: anchor + 'px', top: markerY + 'px' });
+    const { tile } = timelineFrames.get(film.k);
+    tile.classList.toggle('current', film.k === timeSelection?.key);
     Object.assign(tile.style, { left: left + 'px', top: top + 'px', width: sizes.w + 'px' });
-    tiles.push(marker, tile);
+    tiles.push(tile);
   }
 
   const height = Math.max(timeline.clientHeight, firstTile + rows.length * sizes.pitch + 15);
@@ -1113,6 +1206,7 @@ function panTime(dx) {
 }
 function showEra(domain) {
   timeDomain = domain;
+  timeSelection = undefined;
   $('#ancient-switch').setAttribute('aria-pressed', String(domain === ancientDomain));
   fillOverview();
   frameTime(domain.start, domain.span);
@@ -1123,6 +1217,17 @@ function resetTime() { showEra(modernDomain); }
 const scaleTime = factor => zoomTime(factor, { x: timeline.clientWidth / 2 });
 const scheduleTimeline = observePlot($('#vremya'), timeline, renderTimeline, scaleTime, resetTime, timeTools);
 plotGestures(timeline, zoomTime, panTime, resetTime, scaleTime);
+$('#timeline-items').addEventListener('click', event => {
+  const marker = event.target.closest('[data-time-film]');
+  if (!marker) return;
+  const film = byKey.get(marker.dataset.timeFilm);
+  const index = Number(marker.dataset.eraIndex);
+  const [start, end] = film.era[index];
+  const span = Math.min(timeDomain.span, Math.max(10, end - start + 8));
+  timeSelection = { key: film.k, index };
+  frameTime((start + end - span) / 2, span);
+  timeline.scrollTop = 0;
+});
 
 $('#ancient-switch').hidden = !ancientDomain;
 $('#ancient-switch').addEventListener('click', () => showEra(timeDomain === ancientDomain ? modernDomain : ancientDomain));
@@ -1159,22 +1264,51 @@ const mapChoices = $('#map-choices');
 const mapTools = $('#map-tools');
 const mapPicker = $('#map-film-picker');
 const mapRouteCard = $('#map-route-card');
+const mapRouteLabels = $('#map-route-labels');
+const mapShelf = $('#map-shelf');
+const shelfPosters = new Map();
 let selectedRoute;
+let previewRoute;
+let previewSource;
+let previewCamera;
+for (const film of films) {
+  const tile = button('shelf-film');
+  tile.dataset.mapFilm = film.k;
+  tile.title = film.t;
+  tile.setAttribute('aria-label', film.t + ' — показать маршрут');
+  tile.setAttribute('aria-pressed', 'false');
+  tile.append(poster(film));
+  mapShelf.append(tile);
+  shelfPosters.set(film.k, tile);
+}
 for (const film of [...films].sort(byTitle)) {
   const option = element('option', '', film.t);
   option.value = film.k;
   mapPicker.append(option);
 }
+function updateShelfArrows() {
+  $('#shelf-prev').disabled = mapShelf.scrollLeft < 2;
+  $('#shelf-next').disabled = mapShelf.scrollLeft + mapShelf.clientWidth >= mapShelf.scrollWidth - 2;
+}
+for (const [id, direction] of [['#shelf-prev', -1], ['#shelf-next', 1]]) {
+  $(id).addEventListener('click', () => {
+    const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    mapShelf.scrollBy({ left: direction * mapShelf.clientWidth * .83, behavior });
+  });
+}
+mapShelf.addEventListener('scroll', updateShelfArrows, { passive: true });
+new ResizeObserver(updateShelfArrows).observe(mapShelf);
 const mapView = { zoom: 1, x: 1032, y: 559 };
 const world = { width: 1784, height: 900, x: 1032, y: 559 };
 const land = svg('g', { class: 'map-land' });
 for (const [x, y] of mapDots) land.append(svg('circle', { cx: x, cy: y, r: 2.5 }));
-const routesLayer = svg('g');
+const routesLayer = svg('g', { class: 'context-routes' });
+const highlightedRoutesLayer = svg('g');
 const mapDefs = svg('defs');
 const routeArrow = svg('marker', { id: 'route-arrow', markerWidth: 6, markerHeight: 6, refX: 8, refY: 5, orient: 'auto', viewBox: '0 0 10 10' });
 routeArrow.append(svg('path', { d: 'M 0 0 L 10 5 L 0 10 Z', fill: 'var(--gold)' }));
 mapDefs.append(routeArrow);
-mapDrawing.append(mapDefs, land, routesLayer);
+mapDrawing.append(mapDefs, land, routesLayer, highlightedRoutesLayer);
 const places = new Map();
 for (const film of films) {
   film.pl.forEach(([name], index) => {
@@ -1195,12 +1329,25 @@ function closePlaces(restoreFocus = false) {
   popupTrigger = undefined;
 }
 
-function mapScale() {
-  const padding = map.clientWidth < 500 ? 18 : 66;
-  return Math.min((map.clientWidth - padding * 2) / world.width, (map.clientHeight - 55) / world.height) * mapView.zoom;
+function mapHeightInView() {
+  if (!detail.open || map.clientWidth > 670) return map.clientHeight;
+  const panel = detail.getBoundingClientRect();
+  const mapBox = map.getBoundingClientRect();
+  return clamp(panel.top - mapBox.top - 10, 110, map.clientHeight);
 }
-function project([x, y], scale) {
-  return [(x - mapView.x) * scale + map.clientWidth / 2, (y - mapView.y) * scale + map.clientHeight / 2];
+
+function mapScale(camera = mapView, height = mapHeightInView()) {
+  const padding = map.clientWidth < 500 ? 18 : 66;
+  return Math.min((map.clientWidth - padding * 2) / world.width, (height - 44) / world.height) * camera.zoom;
+}
+function mapProjection(camera = previewCamera || mapView) {
+  const height = mapHeightInView();
+  const scale = mapScale(camera, height);
+  return {
+    height,
+    scale,
+    point: ([x, y]) => [(x - camera.x) * scale + map.clientWidth / 2, (y - camera.y) * scale + height / 2],
+  };
 }
 
 function openPlaces(group, trigger) {
@@ -1214,13 +1361,9 @@ function openPlaces(group, trigger) {
   close.addEventListener('click', () => closePlaces(true));
   header.append(element('strong', '', title), close);
   const options = [...group.films.values()].sort(byTitle).map(film => {
-    const row = element('div', 'map-option');
-    row.append(filmRow(film, mapPlaceNames(film)));
-    const route = button('route-pick', '⌖');
-    route.title = 'Показать места действия';
-    route.setAttribute('aria-label', 'Показать места действия: ' + film.t);
-    route.addEventListener('click', () => selectMapFilm(film));
-    row.append(route);
+    const row = filmRow(film, mapPlaceNames(film));
+    row.dataset.mapFilm = film.k;
+    delete row.dataset.film;
     return row;
   });
   mapChoices.replaceChildren(header, ...options);
@@ -1235,59 +1378,208 @@ function mapPlaceNames(film) {
   return film.pl.map(([name]) => name).filter((name, i, names) => !i || name !== names[i - 1]).join(' → ');
 }
 
-function selectMapFilm(film) {
-  selectedRoute = selectedRoute === film ? undefined : film;
-  mapPicker.value = selectedRoute?.k || '';
-  closePlaces();
-  if (selectedRoute) {
-    const xs = film.xy.map(([x]) => x), ys = film.xy.map(([, y]) => y);
-    const dx = Math.max(...xs) - Math.min(...xs), dy = Math.max(...ys) - Math.min(...ys);
-    const base = mapScale() / mapView.zoom;
-    const availableWidth = map.clientWidth - Math.min(140, map.clientWidth * .28);
-    const availableHeight = map.clientHeight - 150;
-    mapView.zoom = clamp(Math.min(availableWidth / Math.max(dx, 1), availableHeight / Math.max(dy, 1)) / base, 1, 10);
-    mapView.x = (Math.min(...xs) + Math.max(...xs)) / 2;
-    mapView.y = (Math.min(...ys) + Math.max(...ys)) / 2;
-    const close = button('clear-route', '×');
-    close.setAttribute('aria-label', 'Убрать подсветку маршрута');
-    close.addEventListener('click', () => { selectMapFilm(film); mapPicker.focus(); });
-    mapRouteCard.replaceChildren(filmRow(film, mapPlaceNames(film)), close);
+function filmRoutes(film, project, selected = false) {
+  const paths = [];
+  for (let index = 1; index < film.xy.length; index += 1) {
+    const [x0, y0] = project(film.xy[index - 1]);
+    const [x1, y1] = project(film.xy[index]);
+    const distance = Math.hypot(x1 - x0, y1 - y0);
+    if (distance < 3) continue;
+    const bend = Math.min(115, distance * .24);
+    const attributes = {
+      d: 'M' + x0 + ',' + y0 + ' Q' + (x0 + x1) / 2 + ',' + ((y0 + y1) / 2 - bend) + ' ' + x1 + ',' + y1,
+      stroke: film.c, class: 'map-route' + (selected ? ' selected' : ''),
+    };
+    if (selected && distance > 25) attributes['marker-end'] = 'url(#route-arrow)';
+    paths.push(svg('path', attributes));
   }
-  mapRouteCard.hidden = !selectedRoute;
+  return paths;
+}
+
+function mapLabelPlacer(layer, width, height, blocked = () => false) {
+  const labels = [];
+  return function placeLabel(text, point, margin, highlighted = false, activate = null) {
+    const { x, y } = point;
+    const size = text.length * 6.4 + 12;
+    const baseLeft = x > width / 2;
+    const heights = highlighted ? [0, -22, 22, -42, 42] : [0, -19, 19];
+    for (const dy of heights) {
+      for (const left of [baseLeft, !baseLeft]) {
+        const yy = y + dy;
+        const edge = x + (left ? -margin : margin);
+        const x0 = left ? edge - size : edge;
+        const x1 = x0 + size;
+        if (x0 < 5 || x1 > width - 5 || yy < 10 || yy > height - 10) continue;
+        if (labels.some(label => x0 < label.x1 && x1 > label.x0 && Math.abs(label.y - yy) < 17)) continue;
+        if (blocked(point, x0, x1, yy)) continue;
+        const label = element('span', 'map-label' + (left ? ' left' : '') + (highlighted ? ' selected' : ''), text);
+        Object.assign(label.style, { left: edge + 'px', top: yy + 'px' });
+        if (activate) {
+          label.classList.add('action');
+          label.addEventListener('click', activate);
+        }
+        layer.append(label);
+        labels.push({ x0, x1, y: yy });
+        return;
+      }
+    }
+  };
+}
+
+function drawMapHighlight() {
+  const film = previewRoute || selectedRoute;
+  const { scale, point: project, height } = mapProjection();
+  const width = map.clientWidth;
+  const active = Boolean(film && scale > 0);
+  map.classList.toggle('has-highlight', active);
+  mapRouteLabels.replaceChildren();
+  highlightedRoutesLayer.replaceChildren();
+  if (!active) return;
+
+  const placeLabel = mapLabelPlacer(mapRouteLabels, width, height);
+  highlightedRoutesLayer.append(...filmRoutes(film, project, true));
+  const named = new Set();
+  film.pl.forEach(([name], index) => {
+    if (named.has(name)) return;
+    named.add(name);
+    const [x, y] = project(film.xy[index]);
+    if (x < 0 || x > width || y < 0 || y > height) return;
+    highlightedRoutesLayer.append(svg('circle', { cx: x, cy: y, r: 5, class: 'map-route-stop' }));
+    placeLabel(name, { x, y }, 11, true);
+  });
+}
+
+function updateRouteCard() {
+  const film = previewRoute || selectedRoute;
+  mapRouteCard.hidden = !film;
+  const temporary = previewRoute && previewRoute !== selectedRoute;
+  mapRouteCard.classList.toggle('preview', Boolean(temporary));
+  if (!film) return;
+  const summary = element('div', 'map-route-summary');
+  summary.append(element('strong', '', film.t), element('small', '', mapPlaceNames(film)));
+  if (temporary) {
+    mapRouteCard.replaceChildren(summary);
+    return;
+  }
+  const actions = element('div', 'map-route-actions');
+  const fit = button('', film.pl.length > 1 ? 'Приблизить маршрут' : 'Приблизить место');
+  fit.addEventListener('click', () => fitMapFilm(film));
+  const about = button('', 'О фильме');
+  about.dataset.film = film.k;
+  const close = button('', '×');
+  close.setAttribute('aria-label', 'Снять выделение маршрута');
+  close.addEventListener('click', () => {
+    selectMapFilm(null);
+    mapShelf.focus({ preventScroll: true });
+  });
+  actions.append(fit, about, close);
+  mapRouteCard.replaceChildren(summary, actions);
+}
+
+function cameraForFilm(film) {
+  const xs = film.xy.map(([x]) => x), ys = film.xy.map(([, y]) => y);
+  const dx = Math.max(...xs) - Math.min(...xs), dy = Math.max(...ys) - Math.min(...ys);
+  const base = mapScale() / mapView.zoom;
+  const availableWidth = map.clientWidth - Math.min(140, map.clientWidth * .28);
+  const availableHeight = mapHeightInView() - 96;
+  const maxZoom = film.pl.length > 1 ? 12 : 5;
+  return {
+    zoom: clamp(Math.min(availableWidth / Math.max(dx, 1), availableHeight / Math.max(dy, 1)) / base, 1, maxZoom),
+    x: (Math.min(...xs) + Math.max(...xs)) / 2,
+    y: (Math.min(...ys) + Math.max(...ys)) / 2,
+  };
+}
+
+function fitMapFilm(film) {
+  Object.assign(mapView, cameraForFilm(film));
   scheduleMap();
 }
 
+function routeOutsideView(film) {
+  if (!film || mapView.zoom <= 1) return false;
+  const { point, height } = mapProjection(mapView);
+  return film.xy.some(stop => {
+    const [x, y] = point(stop);
+    return x < 15 || x > map.clientWidth - 15 || y < 15 || y > height - 33;
+  });
+}
+
+function selectMapFilm(film, fit = false) {
+  const autoFit = routeOutsideView(film);
+  const wasPreviewing = Boolean(previewCamera);
+  previewCamera = undefined;
+  if (selectedRoute !== film) closeDetail();
+  selectedRoute = film;
+  previewRoute = undefined;
+  previewSource = undefined;
+  mapPicker.value = film?.k || '';
+  closePlaces();
+  for (const [key, tile] of shelfPosters) tile.setAttribute('aria-pressed', String(key === film?.k));
+  if (film) {
+    const tile = shelfPosters.get(film.k);
+    const bounds = mapShelf.getBoundingClientRect();
+    const item = tile.getBoundingClientRect();
+    if (item.left < bounds.left) mapShelf.scrollLeft -= bounds.left - item.left + 3;
+    if (item.right > bounds.right) mapShelf.scrollLeft += item.right - bounds.right + 3;
+  }
+  updateRouteCard();
+  if (fit || autoFit) fitMapFilm(film);
+  else if (wasPreviewing) scheduleMap();
+  else drawMapHighlight();
+}
+
+function setPreview(film, source) {
+  if (previewRoute === film && previewSource === source) return;
+  previewRoute = film;
+  previewSource = source;
+  const wasPreviewing = Boolean(previewCamera);
+  previewCamera = source === mapShelf && film !== selectedRoute && routeOutsideView(film) ? cameraForFilm(film) : undefined;
+  updateRouteCard();
+  if (previewCamera || wasPreviewing) scheduleMap();
+  else drawMapHighlight();
+}
+
+function attachMapFilmActions(surface) {
+  const target = node => node?.closest?.('[data-map-film]');
+  surface.addEventListener('pointerover', event => {
+    if (event.pointerType !== 'mouse') return;
+    const tile = target(event.target);
+    if (tile && tile !== target(event.relatedTarget)) setPreview(byKey.get(tile.dataset.mapFilm), surface);
+  });
+  surface.addEventListener('pointerout', event => {
+    const tile = target(event.target);
+    if (tile && tile !== target(event.relatedTarget)) setPreview(undefined);
+  });
+  surface.addEventListener('focusin', event => {
+    const tile = target(event.target);
+    if (tile?.matches(':focus-visible')) setPreview(byKey.get(tile.dataset.mapFilm), surface);
+  });
+  surface.addEventListener('focusout', event => {
+    if (target(event.target)) setPreview(undefined);
+  });
+  surface.addEventListener('click', event => {
+    const tile = target(event.target);
+    if (tile) selectMapFilm(byKey.get(tile.dataset.mapFilm));
+  });
+}
+attachMapFilmActions(mapShelf);
+attachMapFilmActions(map);
+
 function renderMap() {
-  const scale = mapScale();
+  const { scale, point: project, height: h } = mapProjection();
   if (scale <= 0) return;
-  const w = map.clientWidth, h = map.clientHeight;
-  const [offsetX, offsetY] = project([0, 0], scale);
+  const w = map.clientWidth;
+  const [offsetX, offsetY] = project([0, 0]);
   land.setAttribute('transform', 'translate(' + offsetX + ' ' + offsetY + ') scale(' + scale + ')');
   land.style.setProperty('--land-dot', Math.min(2.5, 2.7 / scale) + 'px');
-  const routes = [], selected = [];
-  for (const film of films) {
-    for (let index = 1; index < film.xy.length; index += 1) {
-      const [x0, y0] = project(film.xy[index - 1], scale);
-      const [x1, y1] = project(film.xy[index], scale);
-      const distance = Math.hypot(x1 - x0, y1 - y0);
-      if (distance < 3) continue;
-      const bend = Math.min(115, distance * .24);
-      const active = selectedRoute === film;
-      const attributes = {
-        d: 'M' + x0 + ',' + y0 + ' Q' + (x0 + x1) / 2 + ',' + ((y0 + y1) / 2 - bend) + ' ' + x1 + ',' + y1,
-        stroke: film.c, class: 'map-route' + (active ? ' selected' : selectedRoute ? ' dim' : ''),
-      };
-      if (active && distance > 25) attributes['marker-end'] = 'url(#route-arrow)';
-      (active ? selected : routes).push(svg('path', attributes));
-    }
-  }
-  routesLayer.replaceChildren(...routes, ...selected);
-  const coverPins = !selectedRoute && (w >= 650 || mapView.zoom >= 2.4);
+  routesLayer.replaceChildren(...films.flatMap(film => filmRoutes(film, project)));
+  if (previewSource === map) setPreview(undefined);
+  const coverPins = w >= 650 || mapView.zoom >= 2.4;
   const pinSpacing = coverPins ? 42 : 31;
   const groups = [];
   const visible = [...places.values()].sort((a, b) => b.films.size - a.films.size || collator.compare(a.name, b.name));
   for (const place of visible) {
-    const [x, y] = project(place.point, scale);
+    const [x, y] = project(place.point);
     if (x < 12 || x > w - 12 || y < 12 || y > h - 12) continue;
     let group = groups.find(candidate => Math.hypot(x - candidate.x, y - candidate.y) < pinSpacing);
     if (!group) {
@@ -1299,46 +1591,9 @@ function renderMap() {
   }
   closePlaces();
   mapMarkers.replaceChildren();
-  const labels = [];
-  const activeLocations = new Set();
-  if (selectedRoute) {
-    selectedRoute.pl.forEach(([name], index) => {
-      if (activeLocations.has(name)) return;
-      activeLocations.add(name);
-      const [x, y] = project(selectedRoute.xy[index], scale);
-      if (x < 0 || x > w || y < 0 || y > h) return;
-      routesLayer.append(svg('circle', { cx: x, cy: y, r: 5, class: 'map-route-stop' }));
-      placeLabel(name, { x, y }, 11, true);
-    });
-  }
-
-  function placeLabel(text, point, margin, active = false, activate = null) {
-    const { x, y } = point;
-    const size = text.length * 6.4 + 12;
-    const baseLeft = x > w / 2;
-    const sides = [baseLeft, !baseLeft];
-    const heights = active ? [0, -22, 22, -42, 42] : [0, -19, 19];
-    for (const dy of heights) {
-      for (const left of sides) {
-        const yy = y + dy;
-        const edge = x + (left ? -margin : margin);
-        const x0 = left ? edge - size : edge;
-        const x1 = x0 + size;
-        if (x0 < 5 || x1 > w - 5 || yy < 10 || yy > h - 10) continue;
-        if (labels.some(label => x0 < label.x1 && x1 > label.x0 && Math.abs(label.y - yy) < 17)) continue;
-        if (!active && groups.some(other => other !== point && Math.abs(other.y - yy) < (coverPins ? 23 : 14) && other.x + 14 > x0 && other.x - 14 < x1)) continue;
-        const label = element('span', 'map-label' + (left ? ' left' : '') + (active ? ' selected' : ''), text);
-        Object.assign(label.style, { left: edge + 'px', top: yy + 'px' });
-        if (activate) {
-          label.classList.add('action');
-          label.addEventListener('click', activate);
-        }
-        mapMarkers.append(label);
-        labels.push({ x0, x1, y: yy });
-        return;
-      }
-    }
-  }
+  const labelBlocked = (point, x0, x1, y) => groups.some(other => other !== point &&
+    Math.abs(other.y - y) < (coverPins ? 23 : 14) && other.x + 14 > x0 && other.x - 14 < x1);
+  const placeLabel = mapLabelPlacer(mapMarkers, w, h, labelBlocked);
 
   for (const group of groups) {
     const count = group.films.size;
@@ -1354,10 +1609,8 @@ function renderMap() {
         pin.classList.add('cover-pin');
         pin.append(poster(film));
       }
-      if (!selectedRoute && film.pl.length > 1) {
-        activateLabel = () => selectMapFilm(film);
-      }
-      pin.dataset.film = film.k;
+      activateLabel = () => selectMapFilm(film, true);
+      pin.dataset.mapFilm = film.k;
     } else {
       pin.setAttribute('aria-controls', 'map-choices');
       pin.setAttribute('aria-expanded', 'false');
@@ -1365,18 +1618,13 @@ function renderMap() {
     }
     pin.setAttribute('aria-label', pin.title);
     Object.assign(pin.style, { left: group.x + 'px', top: group.y + 'px' });
-    if (selectedRoute && !group.films.has(selectedRoute.k)) {
-      pin.classList.add('quiet');
-    } else if (selectedRoute && group.places.every(place => activeLocations.has(place.name))) {
-      pin.classList.add('near-route');
-    }
     mapMarkers.append(pin);
-    if (selectedRoute) continue;
     const labelText = group.places.slice(0, 2).map(place => place.name).join(' / ') + (group.places.length > 2 ? '…' : '');
     if (w >= 570 || count <= 2 || group.places.length === 1) placeLabel(labelText, group, coverPins ? 22 : 17, false, activateLabel);
   }
   const atHome = mapView.zoom <= 1.001 && mapView.x === world.x && mapView.y === world.y;
-  updateZoomControls(mapTools, mapView.zoom <= 1.001, mapView.zoom >= 18, atHome && !selectedRoute);
+  updateZoomControls(mapTools, mapView.zoom <= 1.001, mapView.zoom >= 18, atHome);
+  drawMapHighlight();
 }
 function constrainMap() {
   function limit(value, center, size, viewport) {
@@ -1384,7 +1632,7 @@ function constrainMap() {
     return clamp(value, center - extent, center + extent);
   }
   mapView.x = limit(mapView.x, world.x, world.width, map.clientWidth);
-  mapView.y = limit(mapView.y, world.y, world.height, map.clientHeight);
+  mapView.y = limit(mapView.y, world.y, world.height, mapHeightInView());
 }
 function zoomMap(factor, point) {
   const before = mapScale();
@@ -1396,7 +1644,7 @@ function zoomMap(factor, point) {
   }
   const change = 1 / before - 1 / mapScale();
   mapView.x += (point.x - map.clientWidth / 2) * change;
-  mapView.y += (point.y - map.clientHeight / 2) * change;
+  mapView.y += (point.y - mapHeightInView() / 2) * change;
   constrainMap();
   scheduleMap();
 }
@@ -1409,21 +1657,22 @@ function panMap(dx, dy) {
 }
 function resetMap() {
   Object.assign(mapView, { zoom: 1, x: world.x, y: world.y });
-  selectedRoute = undefined;
-  mapPicker.value = '';
-  mapRouteCard.hidden = true;
   scheduleMap();
 }
-const scaleMap = factor => zoomMap(factor, { x: map.clientWidth / 2, y: map.clientHeight / 2 });
+const scaleMap = factor => zoomMap(factor, { x: map.clientWidth / 2, y: mapHeightInView() / 2 });
 const scheduleMap = observePlot($('#mesto'), map, renderMap, scaleMap, resetMap, mapTools);
 plotGestures(map, zoomMap, panMap, resetMap, scaleMap);
+new ResizeObserver(() => {
+  if (map.clientWidth <= 670) scheduleMap();
+}).observe(detail);
+map.addEventListener('wheel', () => {
+  if (previewCamera) setPreview(undefined);
+}, { passive: true, capture: true });
 mapPicker.addEventListener('change', () => {
-  const film = byKey.get(mapPicker.value);
-  if (film) selectMapFilm(film);
-  else if (selectedRoute) selectMapFilm(selectedRoute);
+  selectMapFilm(byKey.get(mapPicker.value), Boolean(mapPicker.value));
 });
 map.addEventListener('click', event => {
-  if (!event.target.closest('.map-choices, .map-marker, .map-route-card')) closePlaces();
+  if (!event.target.closest('.map-choices, .map-marker, .map-route-card, .map-label')) closePlaces();
 });
 map.addEventListener('keydown', event => {
   if (event.key === 'Escape' && !mapChoices.hidden) closePlaces(true);
@@ -1438,18 +1687,25 @@ function showView() {
     else link.removeAttribute('aria-current');
     $('#' + link.dataset.view).hidden = link.dataset.view !== view;
   }
+  closeDetail();
   timeTools.hidden = view !== 'vremya';
   $('#map-tools').hidden = view !== 'mesto';
   window.scrollTo(0, 0);
   if (view === 'vremya') scheduleTimeline();
   if (view === 'mesto') scheduleMap();
+  else setPreview(undefined);
 }
 
 document.addEventListener('click', event => {
   const card = event.target.closest('[data-film], [data-person], [data-link]');
-  if (card) openDetail(card.dataset);
+  if (card) openDetail(card.dataset, card);
+  else if (detail.open && !detail.contains(event.target)) closeDetail();
 });
 document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && detail.open) {
+    closeDetail(true);
+    return;
+  }
   if (detail.open || event.metaKey || event.ctrlKey || event.altKey || event.defaultPrevented) return;
   if ('tTеЕ'.includes(event.key)) {
     const light = document.body.classList.toggle('light');
